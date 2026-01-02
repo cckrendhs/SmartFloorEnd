@@ -1,0 +1,276 @@
+:root {
+  --bg-color: #d5e7e9;        /* 參考圖背景淡青色 */
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --accent-orange: #ff6b4a;   /* 參考圖鮮橘色 */
+  --text-dark: #4a5d5e;
+  --text-muted: #8fa7a9;
+  --shadow-soft: 0 10px 30px rgba(142, 171, 173, 0.3);
+  --radius-lg: 30px;
+  --radius-md: 20px;
+}
+
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-color);
+  font-family: "Nunito", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: var(--text-dark);
+}
+
+.phone-app {
+  width: 390px;
+  height: 844px; 
+  background: white;
+  border-radius: 45px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 8px solid #fff;
+}
+
+/* --- 頂部 Header --- */
+.phone-header {
+  padding: 50px 25px 30px;
+  background: linear-gradient(135deg, #a8d5d8 0%, #d5e7e9 100%);
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+}
+
+.brand { font-size: 1.5rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+.status { color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-top: 4px; }
+
+/* --- 地圖顯示區 --- */
+.screen {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8fbfa;
+}
+
+.floorplan {
+  width: 100%;
+  aspect-ratio: 1/1;
+  background: white;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  position: relative; 
+  overflow: hidden;
+  border: 4px solid white;
+}
+
+#floorImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.grid {
+  position: absolute;
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  z-index: 2;
+  display: grid;
+}
+
+.cell { 
+  border: 0.5px solid rgba(168, 213, 216, 0.4); 
+  cursor: pointer;
+  z-index: 3;
+  transition: background 0.2s;
+}
+
+.cell:hover { background-color: rgba(255, 107, 74, 0.1); }
+
+/* --- 狀態顏色 --- */
+/* 障礙物：深色 */
+.cell.obstacle { 
+  background-color: #4a5d5e !important; 
+  opacity: 0.8;
+}
+
+/* 路徑：淡綠色（走路時經過的痕跡） */
+.cell.path { 
+  background-color: rgba(70, 200, 121, 0.3); 
+}
+
+/* --- 老奶奶頭像 --- */
+.avatar {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  z-index: 10;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  border: 2px solid var(--accent-orange);
+  top: 0;
+  left: 0;
+
+  /* 使用 cubic-bezier 讓移動有彈性感 */
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+  pointer-events: none; 
+}
+
+/* --- 底部控制面板 --- */
+.bottom-bar {
+  background: var(--card-bg);
+  backdrop-filter: blur(15px);
+  padding: 25px 20px 40px;
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.05);
+  border-top: 1px solid rgba(255,255,255,0.5);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  background: rgba(0,0,0,0.05);
+  padding: 5px;
+  border-radius: 18px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tab-btn.active {
+  background: white;
+  color: var(--accent-orange);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.tab-pane { display: none; }
+.tab-pane.active { display: block; animation: slideUp 0.3s ease; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+/* --- 按鈕美化 --- */
+.mini-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 15px;
+  background: var(--text-dark);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.mini-btn:active { transform: scale(0.95); }
+.mini-btn.active { background: var(--accent-orange); } /* 障礙模式開啟時的狀態 */
+
+.routes {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.route-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px 10px;
+  border: 2px solid transparent;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* 設定中或已設定的目的地樣式 */
+.route-btn.active-target {
+  border-color: var(--accent-orange);
+  background: #fff9f8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(255, 107, 74, 0.2);
+}
+
+.route-emoji { font-size: 1.5rem; margin-bottom: 5px; }
+.route-label { font-size: 0.85rem; font-weight: 800; color: var(--text-dark); }
+
+/* --- 訊息提示 --- */
+#msg, .bottom-msg {
+  height: 24px;
+  margin-top: 15px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+}
+
+input[type="number"] {
+  width: 60px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  text-align: center;
+  font-weight: 700;
+  outline: none;
+}
+
+/* 預設走路路徑 (佈局分頁點擊) - 淡青色 */
+.cell.path-default {
+  background-color: rgba(168, 213, 216, 0.4) !important;
+}
+
+/* 外出路徑 - 藍色 */
+.cell.path-leave {
+  background-color: rgba(74, 144, 226, 0.4) !important;
+}
+
+/* 廁所路徑 - 黃橙色 */
+.cell.path-toilet {
+  background-color: rgba(245, 166, 35, 0.4) !important;
+}
+
+/* 食藥路徑 - 綠色 */
+.cell.path-kitchen {
+  background-color: rgba(126, 211, 33, 0.4) !important;
+}
+

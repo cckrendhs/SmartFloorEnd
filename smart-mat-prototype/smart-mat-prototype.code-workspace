@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"name": "smart-mat-prototype",
+			"path": "."
+		},
+		{
+			"name": "icons",
+			"path": "../../../../../../Downloads/icons"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "smart-mat-prototype"
+	}
+}

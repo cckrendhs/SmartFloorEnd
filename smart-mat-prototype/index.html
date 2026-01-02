@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartFloorMat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="phone-app">
+    <header class="phone-header">
+      <div class="brand">Smart Floor Mat</div>
+      <div class="status">Group 11 · Living Room</div>
+    </header>
+
+    <section class="screen">
+      <div id="floorplan" class="floorplan">
+        <img id="floorImg" src="floorplan.png" alt="" />
+        <div id="grid" class="grid"></div>
+        <div id="avatar" class="avatar">👵</div>
+      </div>
+    </section>
+
+    <nav class="bottom-bar">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="gridTab">佈局</button>
+        <button class="tab-btn" data-tab="obsTab">障礙</button>
+        <button class="tab-btn" data-tab="routeTab">路線</button>
+      </div>
+
+      <div class="tab-content">
+        <div id="gridTab" class="tab-pane active">
+          <div class="panel-row">
+            <input id="rows" type="number" value="8">
+            <span>×</span>
+            <input id="cols" type="number" value="8">
+            <button id="regen" class="mini-btn">套用設定</button>
+          </div>
+        </div>
+
+        <div id="obsTab" class="tab-pane">
+          <div class="panel-row">
+            <button id="obstacleBtn" class="mini-btn">進入障礙設定模式</button>
+            <button id="clearObs" class="mini-btn">清除所有障礙</button>
+          </div>
+        </div>
+
+        <div id="routeTab" class="tab-pane">
+          <div class="panel-row routes" style="display:flex; gap:15px; justify-content:center; margin-bottom:20px;">
+            <button id="leaveBtn" class="route-btn">
+              <div class="route-emoji">🏠</div>
+              <div class="route-label">外出</div>
+            </button>
+            <button id="toiletBtn" class="route-btn">
+              <div class="route-emoji">🚻</div>
+              <div class="route-label">廁所</div>
+            </button>
+            <button id="kitchenBtn" class="route-btn">
+              <div class="route-emoji">🍽️</div>
+              <div class="route-label">服藥</div>
+            </button>
+          </div>
+          <div class="panel-row">
+            <button id="clearAllTargetsBtn" class="mini-btn warn">重設所有目的地</button>
+          </div>
+        </div>
+</div>
+      </div>
+      <div id="msg"></div>
+    </nav>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
